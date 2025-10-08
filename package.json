@@ -1,0 +1,18 @@
+{
+    "name": "gemini-hono-ocr",
+    "module": "server.ts",
+    "type": "module",
+    "scripts": {
+        "start": "bun run server.ts"
+    },
+    "devDependencies": {
+        "@types/node": "^20.14.9",
+        "bun-types": "latest",
+        "feconfig-bhs": "^1.0.7",
+        "typescript": "^5.5.3"
+    },
+    "dependencies": {
+        "hono": "^4.4.12",
+        "sharp": "^0.34.4"
+    }
+}
