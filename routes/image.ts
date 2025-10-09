@@ -13,6 +13,8 @@ export const handleImageUpload = async (c: Context) => {
             return c.json({ error: 'No image file provided' }, 400)
         }
 
+        console.log('API Started', imageFile)
+
         const arrayBuffer = await imageFile.arrayBuffer()
         const originalBuffer = Buffer.from(arrayBuffer)
 

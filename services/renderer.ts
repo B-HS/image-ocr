@@ -4,10 +4,10 @@ import type { TranslationResult } from '../types'
 const createVerticalTextSVG = (escapedText: string, fontSize: number, svgWidth: number, svgHeight: number, polygonPoints: string) => {
     const innerPadding = 6
     const chars = escapedText.split('')
-    const charSpacing = fontSize * 1.35
+    const charSpacing = fontSize * 1.5
     const maxColumnHeight = svgHeight - innerPadding * 2
     const charsPerColumn = Math.floor(maxColumnHeight / charSpacing)
-    const columnSpacing = fontSize * 1.5
+    const columnSpacing = fontSize * 1.6
 
     const columns = []
     for (let i = 0; i < chars.length; i += charsPerColumn) {
@@ -47,12 +47,12 @@ const createVerticalTextSVG = (escapedText: string, fontSize: number, svgWidth: 
 const createHorizontalTextSVG = (escapedText: string, fontSize: number, svgWidth: number, svgHeight: number, polygonPoints: string) => {
     const innerPadding = 6
     const maxLineWidth = svgWidth - innerPadding * 2
-    const lineSpacing = fontSize * 1.4
+    const lineSpacing = fontSize * 1.5
 
     const chars = escapedText.split('')
     const lines = []
     let currentLine = ''
-    const avgCharWidth = fontSize * 0.65
+    const avgCharWidth = fontSize * 0.8
 
     for (const char of chars) {
         const testLine = currentLine + char
@@ -135,12 +135,12 @@ export const renderTextOnImage = async (originalBuffer: Buffer, translations: Tr
         let fontSize
         if (isVerticalText) {
             const heightPerChar = availableHeight / Math.max(textLength, 2)
-            const widthLimit = availableWidth * 0.7
-            fontSize = Math.max(Math.min(Math.round(heightPerChar / 1.3), Math.round(widthLimit), 24), 10)
+            const widthLimit = availableWidth * 0.75
+            fontSize = Math.max(Math.min(Math.round(heightPerChar / 1.5), Math.round(widthLimit), 44), 14)
         } else {
-            const estimatedCharWidth = availableWidth / (textLength * 0.65)
-            const estimatedLineHeight = availableHeight / 2.5
-            fontSize = Math.max(Math.min(Math.round(estimatedCharWidth), Math.round(estimatedLineHeight), 24), 10)
+            const estimatedCharWidth = availableWidth / (textLength * 0.8)
+            const estimatedLineHeight = availableHeight / 2.8
+            fontSize = Math.max(Math.min(Math.round(estimatedCharWidth), Math.round(estimatedLineHeight), 44), 14)
         }
 
         const escapedText = t.translatedText
